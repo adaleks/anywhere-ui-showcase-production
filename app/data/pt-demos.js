@@ -6,6 +6,19 @@
  * `selector` picks a nested target when the demo needs a wrapper.
  */
 export const PT_DEMOS = {
+  "any-dialog": {
+    html: `<any-dialog header="Settings" visible><p>Dialog content</p></any-dialog>`,
+    props: { visible: true },
+  },
+  "any-drawer": {
+    html: `<any-drawer header="Filters" position="right" visible><p>Drawer content</p></any-drawer>`,
+    props: { visible: true },
+  },
+  "any-toast": {
+    html: `<any-toast position="bottom-right"></any-toast>`,
+    props: { position: "bottom-right" },
+  },
+
   "any-button": {
     props: { label: "Save changes", icon: "fa-solid:check" },
   },
@@ -45,21 +58,11 @@ export const PT_DEMOS = {
     props: { value: 42, showButtons: true },
   },
   "any-dropdown": {
-    props: {
-      placeholder: "Select a framework",
-      optionLabel: "label",
-      optionValue: "value",
-      value: "react",
-      options: [
-        { label: "React", value: "react" },
-        { label: "Vue", value: "vue" },
-        { label: "Angular", value: "angular" },
-        { label: "Svelte", value: "svelte" },
-      ],
-    },
+    html: `<any-dropdown is-opened></any-dropdown>`,
   },
   "any-listbox": {
     props: {
+      filter: true,
       optionLabel: "label",
       optionValue: "value",
       value: "react",
@@ -72,18 +75,7 @@ export const PT_DEMOS = {
     },
   },
   "any-multiselect": {
-    props: {
-      placeholder: "Select frameworks",
-      optionLabel: "label",
-      optionValue: "value",
-      value: ["react", "vue"],
-      options: [
-        { label: "React", value: "react" },
-        { label: "Vue", value: "vue" },
-        { label: "Angular", value: "angular" },
-        { label: "Svelte", value: "svelte" },
-      ],
-    },
+    html: `<any-multiselect is-opened></any-multiselect>`,
   },
   "any-tab-view": {
     html: `
@@ -182,4 +174,54 @@ export const PT_DEMOS = {
 `,
     selector: "any-ripple-effect",
   },
+  "any-skeleton": {
+    html: `<any-skeleton width="18rem" height="1rem"></any-skeleton>`,
+  },
+  "any-progress-bar": {
+    html: `<any-progress-bar value="65" label="Uploading"></any-progress-bar>`,
+  },
+  "any-confirm-dialog": {
+    html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
+    props: { visible: true },
+  },
+  "any-accordion": {
+    html: `<any-accordion><any-accordion-panel header="One">First panel</any-accordion-panel><any-accordion-panel header="Two">Second panel</any-accordion-panel></any-accordion>`,
+  },
+  "any-tree": {
+    html: `<any-tree></any-tree>`,
+    props: {
+      nodes: [
+        { key: "src", label: "src", children: [{ key: "app", label: "app" }] },
+        { key: "readme", label: "README.md" },
+      ],
+      selectionMode: "single",
+    },
+  },
+  "any-date-picker": {
+    html: `<any-date-picker></any-date-picker>`,
+    props: { value: new Date(2024, 5, 10), visible: true },
+  },
+  "any-data-table": {
+    html: `<any-data-table></any-data-table>`,
+    props: {
+      columns: [
+        { field: "name", header: "Name", sortable: true },
+        { field: "role", header: "Role" },
+      ],
+      value: [
+        { name: "Ada", role: "Engineer" },
+        { name: "Grace", role: "Admiral" },
+      ],
+    },
+  },
+  "any-paginator": {
+    html: `<any-paginator></any-paginator>`,
+    props: {
+      totalRecords: 42,
+      rows: 10,
+      page: 2,
+      showCurrentPageReport: true,
+    },
+  },
 };
+
