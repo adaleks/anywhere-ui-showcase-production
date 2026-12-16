@@ -26,6 +26,11 @@ export default class extends AbstractView {
         component: "checkbox-group",
       },
       {
+        id: "indeterminate",
+        label: "Indeterminate",
+        component: "checkbox-indeterminate",
+      },
+      {
         id: "disabled",
         label: "Disabled",
         component: "checkbox-disabled",
@@ -39,6 +44,11 @@ export default class extends AbstractView {
         id: "dynamic",
         label: "Dynamic",
         component: "checkbox-dynamic",
+      },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
       },
     ];
   }

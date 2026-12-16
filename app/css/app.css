@@ -1144,6 +1144,130 @@ pre[class*=language-] code {
   font-size: 0.875rem;
 }
 
+.data-table-select-all-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.data-table-filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.select-button-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.select-button-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.tag-demo-stack,
+.chip-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tag-demo-stack-wide {
+  align-items: stretch;
+}
+.tag-demo-stack-wide > any-data-table {
+  width: 100%;
+}
+.tag-demo-stack-wide > .tag-demo-filter,
+.tag-demo-stack-wide > .select-button-demo-state {
+  align-self: center;
+}
+
+.tag-demo-row,
+.chip-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.tag-demo-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.slider-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slider-demo-stack > any-slider:not([orientation=vertical]),
+.slider-demo-stack > any-input-number {
+  width: 18rem;
+  max-width: 100%;
+}
+
+.toggle-button-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.data-table-empty-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-color-secondary);
+}
+
+.data-table-empty-demo strong {
+  color: var(--text-color);
+}
+
+.data-table-select-all-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.checkbox-indeterminate-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.checkbox-indeterminate-children {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 18rem;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  padding-left: 1.75rem;
+  box-sizing: border-box;
+}
+
 .any-data-table-status {
   display: inline-flex;
   align-items: center;
@@ -1183,6 +1307,78 @@ date-picker-minmax .full-card,
 date-picker-range .full-card {
   display: flex;
   justify-content: center;
+}
+
+autocomplete-demo .full-card {
+  display: flex;
+  justify-content: center;
+}
+
+autocomplete-demo any-autocomplete {
+  width: 18rem;
+  max-width: 100%;
+}
+
+date-picker-p0-demo .full-card {
+  display: flex;
+  justify-content: center;
+}
+
+.date-picker-p0-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.date-picker-p0-pair > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+}
+
+.full-card > any-input-text,
+.full-card > any-input-textarea,
+.full-card > any-input-number,
+.full-card > any-dropdown,
+.full-card > any-multiselect,
+.full-card > any-date-picker,
+.full-card > any-autocomplete {
+  width: 18rem;
+  max-width: 100%;
+}
+
+input-number-vertical .full-card > any-input-number {
+  width: 4rem;
+}
+
+.full-card > any-input-text .any-inputtext,
+.full-card > any-input-textarea .any-inputtextarea,
+.full-card > any-input-number .any-inputtext {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.full-card > any-dropdown::part(root),
+.full-card > any-multiselect::part(root) {
+  width: 100%;
+}
+
+.full-card > any-input-number any-input-text,
+.full-card > any-input-number .any-inputnumber {
+  width: 100%;
+}
+
+.full-card > any-input-number .any-element {
+  width: 100%;
+}
+
+.checkbox-indeterminate-demo > any-checkbox {
+  width: 18rem;
+  max-width: 100%;
 }
 
 @media screen and (max-width: 960px) {

@@ -12,6 +12,10 @@ import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
 import Paginator from "./views/Paginator/Paginator.js";
 import DataTable from "./views/DataTable/DataTable.js";
 import DatePicker from "./views/DatePicker/DatePicker.js";
+import AutoComplete from "./views/AutoComplete/AutoComplete.js";
+import SelectButton from "./views/SelectButton/SelectButton.js";
+import ToggleButton from "./views/ToggleButton/ToggleButton.js";
+import Slider from "./views/Slider/Slider.js";
 import Tree from "./views/Tree/Tree.js";
 import Accordion from "./views/Accordion/Accordion.js";
 import ConfirmDialog from "./views/ConfirmDialog/ConfirmDialog.js";
@@ -25,6 +29,8 @@ import Checkbox from "./views/Checkbox/Checkbox.js";
 import TabView from "./views/TabView/TabView.js";
 import Button from "./views/Button/Button.js";
 import Badge from "./views/Badge/Badge.js";
+import Tag from "./views/Tag/Tag.js";
+import Chip from "./views/Chip/Chip.js";
 import RippleEffect from "./views/RippleEffect/RippleEffect.js";
 import RadioButton from "./views/RadioButton/RadioButton.js";
 import Multiselect from "./views/Multiselect/Multiselect.js";
@@ -212,6 +218,22 @@ const router = async () => {
       view: InputNumber,
     },
     {
+      path: "/autocomplete",
+      view: AutoComplete,
+    },
+    {
+      path: "/select-button",
+      view: SelectButton,
+    },
+    {
+      path: "/toggle-button",
+      view: ToggleButton,
+    },
+    {
+      path: "/slider",
+      view: Slider,
+    },
+    {
       path: "/date-picker",
       view: DatePicker,
     },
@@ -234,6 +256,14 @@ const router = async () => {
     {
       path: "/badge",
       view: Badge,
+    },
+    {
+      path: "/tag",
+      view: Tag,
+    },
+    {
+      path: "/chip",
+      view: Chip,
     },
     {
       path: "/ripple-effect",

@@ -101,6 +101,14 @@ export const PT_DEMOS = {
       })),
     },
   },
+  "any-tag": {
+    html: `<any-tag value="Paid" severity="success" icon="fa-solid:check" rounded></any-tag>`,
+    props: {},
+  },
+  "any-chip": {
+    html: `<any-chip label="Ada Lovelace" icon="fa-solid:user" removable></any-chip>`,
+    props: {},
+  },
   "any-badge": {
     props: { value: "3", severity: "success" },
   },
@@ -196,6 +204,35 @@ export const PT_DEMOS = {
       ],
       selectionMode: "single",
     },
+  },
+  "any-autocomplete": {
+    html: `<any-autocomplete placeholder="Search a framework"></any-autocomplete>`,
+    props: {
+      options: [
+        { label: "React", value: "react" },
+        { label: "Vue", value: "vue" },
+        { label: "Angular", value: "angular" },
+      ],
+    },
+  },
+  "any-select-button": {
+    html: `<any-select-button aria-label="Period" helper-text="Pick a period"></any-select-button>`,
+    props: {
+      options: [
+        { label: "Day", value: "day" },
+        { label: "Week", value: "week" },
+        { label: "Month", value: "month" },
+      ],
+      value: "week",
+    },
+  },
+  "any-slider": {
+    html: `<any-slider range step="10" show-ticks tooltip="always" aria-label="Price" helper-text="Drag either handle"></any-slider>`,
+    props: { value: [20, 70] },
+  },
+  "any-toggle-button": {
+    html: `<any-toggle-button checked checked-label="Subscribed" unchecked-label="Subscribe" checked-icon="fa-solid:check" unchecked-icon="fa-solid:plus" helper-text="You can unsubscribe at any time"></any-toggle-button>`,
+    props: {},
   },
   "any-date-picker": {
     html: `<any-date-picker></any-date-picker>`,

@@ -16,6 +16,11 @@ export default class extends AbstractView {
         component: "ms-basic",
       },
       {
+        id: "chips",
+        label: "Chips",
+        component: "ms-chips",
+      },
+      {
         id: "template",
         label: "Templating",
         component: "ms-template",
@@ -24,6 +29,11 @@ export default class extends AbstractView {
         id: "virtual",
         label: "Virtual Scroll",
         component: "ms-virtual",
+      },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
       },
     ];
   }
