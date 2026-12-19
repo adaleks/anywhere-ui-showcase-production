@@ -2,6 +2,28 @@
  * Pass Through section registry used by the component docs.
  * Keep the names in sync with the component PT interfaces.
  */
+/**
+ * Pass Through sections of the mobile sheet (`any-overlay` in mobile mode).
+ * Components whose mobile presentation opens a sheet spread these into their
+ * own list once their mobile mode is supported, and forward them to their
+ * `any-overlay`. `mobile: true` marks parts drawn only by the mobile view of
+ * the PT anatomy mock (behind its Desktop/Mobile switch).
+ */
+export const MOBILE_SHEET_SECTIONS = [
+  { name: "backdrop", mobile: true, description: "Dimmed layer behind the sheet; tapping it dismisses the sheet." },
+  { name: "sheet", mobile: true, description: "Bottom sheet or full-screen surface (role=\"dialog\")." },
+  { name: "sheetHandle", mobile: true, description: "Drag handle; swipe it down to dismiss the sheet." },
+  { name: "sheetHeader", mobile: true, description: "Header with the sheet title (and the close button in full screen or when the owner shows it)." },
+  { name: "sheetContent", mobile: true, description: "Scrollable content area of the sheet." },
+];
+
+/** The sheet footer (`footer` slot of `any-overlay`), for sheets with actions. */
+export const MOBILE_SHEET_FOOTER_SECTION = {
+  name: "sheetFooter",
+  mobile: true,
+  description: "Footer pinned below the scrolling content and above the on-screen keyboard.",
+};
+
 export const PASS_THROUGH_SECTIONS = {
   "any-button": [
     { name: "root", description: "Native button element" },
@@ -56,6 +78,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "trigger", description: "Trigger container" },
     { name: "panel", description: "Overlay panel" },
     { name: "helper", description: "Helper or error message" },
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-listbox": [
     { name: "root", description: "Component root" },
@@ -110,6 +133,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "actions", description: "Footer actions" },
     { name: "accept", description: "Accept button" },
     { name: "reject", description: "Reject button" },
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-accordion": [
     { name: "root", description: "Accordion host" },
@@ -163,17 +188,22 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "inline", description: "Inline calendar wrapper" },
     { name: "input", description: "Text input" },
     { name: "panel", description: "Calendar panel" },
+    { name: "groups", description: "Container of the month calendars" },
+    { name: "group", description: "One month: header and day grid" },
     { name: "header", description: "Calendar header" },
     { name: "title", description: "Month and year title" },
     { name: "navButton", description: "Previous/next navigation buttons" },
     { name: "table", description: "Calendar grid" },
     { name: "weekday", description: "Weekday label" },
+    { name: "weekHeader", description: "Week number column header" },
+    { name: "weekNumber", description: "Week number cell" },
     { name: "day", description: "Day button" },
     { name: "daySelected", description: "Selected day" },
     { name: "dayRange", description: "Day inside a selected range" },
     { name: "footer", description: "Footer actions container" },
     { name: "todayButton", description: "Today action" },
     { name: "clearButton", description: "Clear action" },
+    { name: "footerContent", description: "Custom footer slot container" },
     { name: "presets", description: "Quick preset container" },
     { name: "presetButton", description: "Quick preset button" },
     { name: "time", description: "Time controls container" },
@@ -190,10 +220,13 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "headerCell", description: "Header cell" },
     { name: "headerContent", description: "Header content" },
     { name: "sortIcon", description: "Sort indicator" },
+    { name: "sortBadge", description: "Sort priority in a multiple sort" },
     { name: "filter", description: "Filter row field of a column" },
     { name: "filterMenuButton", description: "Header filter menu button" },
     { name: "filterMenu", description: "Filter menu panel" },
     { name: "toolbar", description: "Toolbar above the table" },
+    { name: "filterChips", description: "Active filter chips bar" },
+    { name: "filterChip", description: "Active filter chip" },
     { name: "columnChooserButton", description: "Columns button" },
     { name: "columnChooser", description: "Column chooser panel" },
     { name: "footer", description: "Table foot" },
@@ -203,6 +236,17 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "cell", description: "Body cell" },
     { name: "selection", description: "Row selection cell" },
     { name: "selectAll", description: "Select-all header cell" },
+    { name: "rowToggler", description: "Row expand/collapse button" },
+    { name: "rowExpansion", description: "Expanded row content" },
+    { name: "rowGroupHeader", description: "Row group header" },
+    { name: "rowGroupFooter", description: "Row group footer" },
+    { name: "rowReorderHandle", description: "Row drag handle" },
+    { name: "headerGroup", description: "Grouped header cell over several columns" },
+    { name: "columnResizer", description: "Column resize handle" },
+    { name: "editor", description: "Editor in an edited cell" },
+    { name: "rowEditorInit", description: "Row Edit button" },
+    { name: "rowEditorSave", description: "Row Save button" },
+    { name: "rowEditorCancel", description: "Row Cancel button" },
     { name: "loading", description: "Skeleton row while loading" },
     { name: "empty", description: "Empty state" },
     { name: "paginator", description: "Paginator wrapper" },
@@ -248,6 +292,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "closeButton", description: "Close button" },
     { name: "content", description: "Content region" },
     { name: "footer", description: "Footer region" },
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-drawer": [
     { name: "root", description: "Component root" },
@@ -315,3 +361,4 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "closeButton", description: "Close button" },
   ],
 };
+

@@ -1144,6 +1144,20 @@ pre[class*=language-] code {
   font-size: 0.875rem;
 }
 
+.data-table-export-preview {
+  max-height: 12rem;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-ground);
+  color: var(--text-color);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
 .data-table-select-all-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1324,6 +1338,37 @@ date-picker-p0-demo .full-card {
   justify-content: center;
 }
 
+.date-picker-p1-card {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+date-picker-p1-demo .full-card {
+  display: flex;
+  justify-content: center;
+}
+
+.date-picker-p1-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+any-date-picker.date-picker-p1-inline {
+  width: auto;
+}
+
+.date-picker-p1-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+}
+
 .date-picker-p0-pair {
   display: flex;
   flex-wrap: wrap;
@@ -1379,6 +1424,51 @@ input-number-vertical .full-card > any-input-number {
 .checkbox-indeterminate-demo > any-checkbox {
   width: 18rem;
   max-width: 100%;
+}
+
+/* Mobile sections: the desktop and mobile presentation side by side */
+.device-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.device-compare__pane {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px dashed var(--surface-border);
+  border-radius: 0.75rem;
+}
+
+.device-compare__caption {
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.device-compare__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.device-compare__field {
+  width: 18rem;
+  max-width: 100%;
+}
+
+.device-compare__state {
+  grid-column: 1/-1;
+  margin: 0;
+  text-align: center;
 }
 
 @media screen and (max-width: 960px) {
@@ -2819,6 +2909,58 @@ body.landing-page .landing-topbar-actions {
   font-size: 0.88rem;
 }
 
+.token-row__values {
+  min-width: 15rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+.token-row__values strong {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+/* Mobile Mode guide: support status per component */
+.mobile-support {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.mobile-support__group {
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  background: var(--surface-card);
+}
+.mobile-support h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.mobile-support ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.8;
+}
+.mobile-support__count {
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--highlightBg, rgba(99, 102, 241, 0.12));
+  color: var(--highlightTextColor, var(--primaryColor));
+  font-size: 0.75rem;
+}
+.mobile-support__issue {
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}
+.mobile-support__empty {
+  margin-left: -1.1rem;
+  list-style: none;
+  color: var(--text-color-secondary);
+}
+
 .doc-component h1 {
   font-size: clamp(1.9rem, 2.6vw, 2.6rem);
   font-weight: 800;
@@ -2829,6 +2971,10 @@ body.landing-page .landing-topbar-actions {
   max-width: 52rem;
   color: var(--text-color-secondary);
   line-height: 1.65;
+}
+.doc-component > .surface-card {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .full-card {
@@ -3525,6 +3671,35 @@ html.style-editorial h2 {
   --raisedButtonShadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
   --inputOverlayDownShadow: 0 18px 38px -18px rgba(0, 0, 0, 0.4);
   --focusShadow: 0 0 0 0.25rem var(--focusOutlineColor);
+}
+
+/*
+ * Embed mode: the page rendered inside the device preview iframe
+ * (?embed=1, set on <html> by theme-boot.js). Only the demos are shown and the
+ * content keeps clear of the simulated safe-area insets (--anySafeArea*).
+ */
+.embed-mode .layout-topbar,
+.embed-mode .layout-sidebar,
+.embed-mode .layout-footer,
+.embed-mode .layout-mask,
+.embed-mode app-config,
+.embed-mode .doc-component-top,
+.embed-mode .doc-intro,
+.embed-mode app-docsection-nav {
+  display: none !important;
+}
+.embed-mode .layout-content {
+  margin-left: 0;
+  padding-bottom: 0;
+}
+.embed-mode .doc-component {
+  margin: 0;
+}
+.embed-mode .layout-content .layout-content-inner {
+  padding: calc(1rem + var(--anySafeAreaTop, 0px)) calc(1rem + var(--anySafeAreaRight, 0px)) calc(1rem + var(--anySafeAreaBottom, 0px)) calc(1rem + var(--anySafeAreaLeft, 0px));
+}
+.embed-mode .mobile-guide > :not([data-embed]) {
+  display: none !important;
 }
 
 html,

@@ -1,0 +1,183 @@
+<div class="doc-component mobile-guide">
+  <div class="doc-intro">
+    <h1>Mobile Mode</h1>
+    <p>
+      Every component can render a desktop or a mobile (touch) presentation.
+      It is the same <code>any-*</code> element with the same API, Pass Through
+      sections and bindings; only the presentation changes, for example a
+      bottom sheet instead of an anchored panel and larger touch targets.
+    </p>
+  </div>
+
+  <h2>Device modes</h2>
+  <ul>
+    <li><code>desktop</code>: the desktop presentation. This is the default while the mobile mode is opt-in.</li>
+    <li><code>mobile</code>: always the mobile presentation.</li>
+    <li>
+      <code>auto</code>: mobile on viewports up to the mobile breakpoint
+      (768px by default) and on touch-only devices
+      (<code>(hover: none) and (pointer: coarse)</code>), desktop otherwise.
+      It follows resizes and orientation changes live.
+    </li>
+  </ul>
+
+  <h2>Global configuration</h2>
+  <p>
+    Set <code>deviceMode</code> for the whole application. A component's own
+    <code>deviceMode</code> prop wins over the global value.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>import { setupConfig } from "@anywhere-ui/core";
+
+setupConfig({
+  deviceMode: "auto",
+  mobileBreakpoint: 768,
+});</code></pre>
+  </div>
+
+  <h2>Change it at runtime</h2>
+  <p>
+    <code>setDeviceMode()</code> and <code>setMobileBreakpoint()</code> update
+    every component on the page. Pages that load the components with a
+    <code>&lt;script&gt;</code> tag can use the same functions on
+    <code>window.AnywhereUI</code>.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>import { setDeviceMode, setMobileBreakpoint } from "@anywhere-ui/core";
+
+setDeviceMode("mobile");
+setMobileBreakpoint(1024);
+
+// Without a bundler:
+window.AnywhereUI.setDeviceMode("auto");</code></pre>
+  </div>
+  <p>
+    For a quick test, add <code>?anywhere-ui:deviceMode=mobile</code> to the
+    page URL.
+  </p>
+
+  <h2>Per component</h2>
+  <p>
+    Components with a mobile presentation accept <code>deviceMode</code>
+    (<code>device-mode</code> in HTML) to override the global value.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>&lt;any-dropdown device-mode="mobile"&gt;&lt;/any-dropdown&gt;</code></pre>
+  </div>
+
+  <h2>Styling</h2>
+  <p>
+    The resolved mode (<code>mobile</code> or <code>desktop</code>, after
+    <code>auto</code> is resolved) is set as
+    <code>data-any-device-mode</code> on <code>&lt;html&gt;</code> and on the
+    host of components with a mobile presentation. Pass Through functions
+    receive it as <code>state.deviceMode</code>.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>html[data-any-device-mode="mobile"] .toolbar {
+  gap: 1rem;
+}
+
+any-dropdown[data-any-device-mode="mobile"]::part(any-dropdown) {
+  border-radius: 1rem;
+}
+
+const pt = {
+  root: ({ state }) => ({
+    class: state.deviceMode === "mobile" ? "touch-root" : "",
+  }),
+};</code></pre>
+  </div>
+
+  <h2>Touch tokens</h2>
+  <p>
+    In mobile mode the size tokens switch to touch values: 44px targets for
+    inputs, buttons and list rows, larger checkboxes, radio buttons and
+    switches, and 16px text so iOS does not zoom into focused inputs. A
+    component forced to <code>desktop</code> inside a mobile page keeps the
+    theme's desktop sizes, and the reverse. Edge-anchored surfaces add the
+    safe-area insets through <code>--anySafeAreaTop</code>,
+    <code>--anySafeAreaRight</code>, <code>--anySafeAreaBottom</code> and
+    <code>--anySafeAreaLeft</code>. See the
+    <a href="theming" data-link>Theming</a> page for the full list.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>:root {
+  --mobileInputPadding: 0.875rem 1rem;
+  --anyTouchTarget: 3rem;
+}</code></pre>
+  </div>
+
+  <h2>Bottom sheet</h2>
+  <p>
+    In mobile mode the panel of a select opens as a bottom sheet instead of
+    a panel anchored to the field. Swipe the handle down, tap the backdrop or
+    press Escape to dismiss it; content that needs the whole screen uses the
+    full-screen presentation with a close button. Focus moves into the sheet,
+    Tab stays inside it, focus returns to the trigger when it closes, and the
+    page does not scroll behind it. The sheet is <code>any-overlay</code>; its
+    owner keeps <code>visible</code> in sync and closes it on
+    <code>aOnDismiss</code>.
+  </p>
+  <div class="surface-card border-1 border-round p-4 mb-3" id="bottom-sheet-demo" data-embed>
+    <div class="flex flex-wrap gap-2 justify-content-center">
+      <any-button id="sheet-open" label="Open bottom sheet"></any-button>
+      <any-button id="sheet-open-fullscreen" label="Open full screen"></any-button>
+    </div>
+    <p class="text-center mt-3 mb-0" id="sheet-state">Selected: none · Last dismiss: none</p>
+    <any-overlay id="sheet-demo" device-mode="mobile" header="Choose a city">
+      <any-listbox id="sheet-list"></any-listbox>
+    </any-overlay>
+  </div>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>const overlay = document.querySelector("any-overlay");
+
+overlay.mobilePresentation = "sheet"; // or "fullscreen"
+overlay.visible = true;
+
+overlay.addEventListener("aOnDismiss", (event) =&gt; {
+  console.log(event.detail.reason); // backdrop | swipe | escape | close
+  overlay.visible = false;
+});</code></pre>
+  </div>
+  <p>
+    The sheet has its own Pass Through sections. Components whose mobile
+    presentation opens a sheet expose them next to their own sections, marked
+    <em>mobile</em>; the Desktop/Mobile switch of the anatomy preview shows
+    them on a phone screen.
+  </p>
+  <app-pttable id="sheet-pt" tag="any-overlay"></app-pttable>
+
+  <h2>Device preview</h2>
+  <p>
+    The preview renders a showcase page in an iframe inside a phone or tablet
+    frame, so <code>deviceMode="auto"</code> and media queries resolve against
+    the device size. Switch the device, the orientation and the device mode;
+    the frame stands for a touch device, so <em>Auto</em> resolves to mobile
+    like on a real phone or tablet; it simulates the safe-area insets and
+    follows the showcase theme.
+    Components with a mobile presentation also have a <em>Mobile</em> tab with
+    the same preview. To browse the whole showcase in mobile mode, choose a
+    <em>Device mode</em> in the theme settings.
+  </p>
+  <div class="flex justify-content-center mb-3">
+    <any-dropdown id="preview-target" placeholder="Choose a page" style="width: 18rem; max-width: 100%"></any-dropdown>
+  </div>
+  <app-device-preview id="device-preview" path="/mobile" section="bottom-sheet-demo"></app-device-preview>
+
+  <h2>Support status</h2>
+  <p>
+    Every component declares its mobile status. <em>Supported</em> components
+    resolve <code>deviceMode</code> and ship their mobile presentation; the
+    others follow in the listed release.
+  </p>
+  <div id="mobile-support-list" class="mobile-support"></div>
+
+  <h2>Roadmap</h2>
+  <p>
+    The mobile mode arrives in stages: the foundation, tokens, bottom sheet
+    overlays and the first components in 0.10, the remaining form and
+    selection components in 0.11, navigation, overlays and data components in
+    0.12. In 1.0 the default becomes <code>auto</code>.
+  </p>
+</div>

@@ -219,6 +219,20 @@
   font-size: 0.875rem;
 }
 
+.data-table-export-preview {
+  max-height: 12rem;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-ground);
+  color: var(--text-color);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
 .data-table-select-all-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -396,6 +410,37 @@ date-picker-p0-demo .full-card {
   justify-content: center;
 }
 
+.date-picker-p1-card {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+date-picker-p1-demo .full-card {
+  display: flex;
+  justify-content: center;
+}
+
+.date-picker-p1-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+any-date-picker.date-picker-p1-inline {
+  width: auto;
+}
+
+.date-picker-p1-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+}
+
 .date-picker-p0-pair {
   display: flex;
   flex-wrap: wrap;
@@ -445,4 +490,49 @@ input-number-vertical .full-card > any-input-number {
 .checkbox-indeterminate-demo > any-checkbox {
   width: 18rem;
   max-width: 100%;
+}
+
+/* Mobile sections: the desktop and mobile presentation side by side */
+.device-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.device-compare__pane {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px dashed var(--surface-border);
+  border-radius: 0.75rem;
+}
+
+.device-compare__caption {
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.device-compare__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.device-compare__field {
+  width: 18rem;
+  max-width: 100%;
+}
+
+.device-compare__state {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
 }
