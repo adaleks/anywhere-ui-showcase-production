@@ -12,7 +12,7 @@
 export const MOBILE_SHEET_SECTIONS = [
   { name: "backdrop", mobile: true, description: "Dimmed layer behind the sheet; tapping it dismisses the sheet." },
   { name: "sheet", mobile: true, description: "Bottom sheet or full-screen surface (role=\"dialog\")." },
-  { name: "sheetHandle", mobile: true, description: "Drag handle; swipe it down to dismiss the sheet." },
+  { name: "sheetHandle", mobile: true, description: "Drag handle; drag it up to expand the sheet, down to shrink or dismiss it." },
   { name: "sheetHeader", mobile: true, description: "Header with the sheet title (and the close button in full screen or when the owner shows it)." },
   { name: "sheetContent", mobile: true, description: "Scrollable content area of the sheet." },
 ];
@@ -94,6 +94,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "trigger", description: "Trigger container" },
     { name: "panel", description: "Overlay panel" },
     { name: "helper", description: "Helper or error message" },
+    ...MOBILE_SHEET_SECTIONS,
+    { ...MOBILE_SHEET_FOOTER_SECTION, description: "Footer with the Done button." },
   ],
   "any-input-number": [
     { name: "root", description: "Component root" },
@@ -162,6 +164,10 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "loading", description: "Loading state" },
     { name: "empty", description: "Empty results state" },
     { name: "helper", description: "Helper or error message" },
+    { name: "sheet", mobile: true, description: "Full-screen search surface (role=\"dialog\")." },
+    { name: "sheetHeader", mobile: true, description: "Header with the search title and the close button." },
+    { name: "sheetContent", mobile: true, description: "Scrollable content: the search input and the suggestions." },
+    { name: "search", mobile: true, description: "Search input at the top of the full-screen search, above the on-screen keyboard." },
   ],
   "any-select-button": [
     { name: "root", description: "Button group" },
@@ -211,6 +217,9 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "monthButton", description: "Month picker option" },
     { name: "yearButton", description: "Year picker option" },
     { name: "helper", description: "Helper or error message" },
+    ...MOBILE_SHEET_SECTIONS,
+    { ...MOBILE_SHEET_FOOTER_SECTION, description: "Footer pinned below the calendar with the Today, Clear and Done actions." },
+    { name: "doneButton", mobile: true, description: "Done action in the sheet footer; closes the calendar." },
   ],
   "any-data-table": [
     { name: "root", description: "Table host" },
