@@ -15,6 +15,16 @@ export default class extends AbstractView {
         label: "Basic",
         component: "ripple-effect-basic",
       },
+      {
+        id: "color",
+        label: "Color",
+        component: "ripple-effect-color",
+      },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "ripple-effect-mobile",
+      },
     ];
   }
 

@@ -164,10 +164,15 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "loading", description: "Loading state" },
     { name: "empty", description: "Empty results state" },
     { name: "helper", description: "Helper or error message" },
+    { name: "container", description: "Multiple selection: the field box with the chips and the query input" },
+    { name: "chip", description: "Multiple selection: the chip of a chosen option" },
+    { name: "dropdownButton", description: "Button that lists the suggestions without typing (dropdown)" },
     { name: "sheet", mobile: true, description: "Full-screen search surface (role=\"dialog\")." },
     { name: "sheetHeader", mobile: true, description: "Header with the search title and the close button." },
     { name: "sheetContent", mobile: true, description: "Scrollable content: the search input and the suggestions." },
     { name: "search", mobile: true, description: "Search input at the top of the full-screen search, above the on-screen keyboard." },
+    { name: "searchChips", mobile: true, description: "Multiple selection: the chosen chips above the suggestions." },
+    { name: "sheetFooter", mobile: true, description: "Multiple selection: the footer with the Done button." },
   ],
   "any-select-button": [
     { name: "root", description: "Button group" },
@@ -259,6 +264,14 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "loading", description: "Skeleton row while loading" },
     { name: "empty", description: "Empty state" },
     { name: "paginator", description: "Paginator wrapper" },
+    // the mobile stack layout shows every row as a card of labelled values
+    { name: "cellLabel", mobile: true, description: "Column label at the start of a card line (mobile stack layout)" },
+    { name: "stackHeader", mobile: true, description: "Select-all bar above the cards (mobile stack layout)" },
+    { name: "sortButton", mobile: true, description: "Toolbar button that opens the sort sheet (mobile stack layout)" },
+    { name: "filterButton", mobile: true, description: "Toolbar button that opens the column filter list (mobile stack layout)" },
+    // sorting, filters and the column chooser open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-paginator": [
     { name: "root", description: "Paginator host" },
@@ -271,8 +284,11 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "next", description: "Next-page button" },
     { name: "last", description: "Last-page button" },
     { name: "rowsPerPage", description: "Rows-per-page container" },
-    { name: "rowsPerPageDropdown", description: "Rows-per-page select" },
+    { name: "rowsPerPageDropdown", description: "Rows-per-page select (mobile: the button that opens its sheet)" },
     { name: "report", description: "Current-page report" },
+    { name: "pageStatus", mobile: true, description: "\"Page X of Y\" status between the previous and next buttons" },
+    // the rows-per-page choices open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-badge": [{ name: "root", description: "Badge host" }],
   "any-tag": [
@@ -313,6 +329,9 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "closeButton", description: "Close button" },
     { name: "content", description: "Content region" },
     { name: "footer", description: "Footer region" },
+    // a bottom drawer opens the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-tooltip": [
     { name: "root", description: "Component root" },
@@ -325,6 +344,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "panel", description: "Popover panel" },
     { name: "arrow", description: "Arrow element" },
     { name: "content", description: "Content wrapper" },
+    // the content opens in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-menu": [
     { name: "root", description: "Component root" },
@@ -335,6 +356,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Item label" },
     { name: "submenu", description: "Submenu container" },
     { name: "separator", description: "Separator" },
+    { name: "back", mobile: true, description: "Back item at the top of an opened submenu (drill-down)" },
   ],
   "any-menubar": [
     { name: "root", description: "Component root" },
@@ -345,6 +367,10 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Item label" },
     { name: "submenu", description: "Submenu container" },
     { name: "separator", description: "Separator" },
+    { name: "menuButton", mobile: true, description: "Menu button that opens the items in a sheet" },
+    { name: "back", mobile: true, description: "Back item at the top of an opened submenu (drill-down)" },
+    // the items open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-breadcrumb": [
     { name: "root", description: "Component root" },
@@ -354,10 +380,14 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "separator", description: "Separator" },
     { name: "icon", description: "Item icon" },
     { name: "label", description: "Item label" },
+    { name: "overflow", mobile: true, description: "Button that lists the collapsed middle items in the sheet" },
+    // the collapsed middle items open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-contextmenu": [
     { name: "root", description: "Component root" },
     { name: "panel", description: "Overlay panel" },
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-toast": [
     { name: "root", description: "Component root" },
