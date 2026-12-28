@@ -1,6 +1,7 @@
 import AbstractView from "../AbstractView.js";
 import { RELEASE_HIGHLIGHTS, compareVersions } from "../../data/release-notes.js";
 import { appUrl } from "../../navigation.js";
+import { releaseApiChangesHtml } from "../../page-changes.js";
 
 const REPO = "https://github.com/adaleks/anywhere-ui";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -147,11 +148,27 @@ const formsMedia = () => `
 <span class="rn-code__dim">// name=Ada · city=BEG · stack=react,svelte</span></code></pre>
   </figure>`;
 
+const migrateMedia = () => `
+  <figure class="rn-media rn-media--migrate" aria-label="npx @anywhere-ui/migrate renaming deprecated names in an Angular template">
+    <pre class="rn-code"><code><span class="rn-code__dim">$</span> npx @anywhere-ui/migrate --dry-run
+src/app/orders.component.html: 3 renames
+  <span class="rn-code__dim">2</span>  <span class="rn-code__del">- &lt;any-confirm-dialog (accept)="remove()"&gt;</span>
+     <span class="rn-code__add">+ &lt;any-confirm-dialog (aOnAccept)="remove()"&gt;</span>
+  <span class="rn-code__dim">5</span>  <span class="rn-code__del">- (editInit)="onEditInit($event)"</span>
+     <span class="rn-code__add">+ (aOnEditInit)="onEditInit($event)"</span>
+  <span class="rn-code__dim">9</span>  <span class="rn-code__del">- &lt;any-input-number [anyAriaRequired]="true"&gt;</span>
+     <span class="rn-code__add">+ &lt;any-input-number [required]="true"&gt;</span>
+
+<span class="rn-code__dim">Would rename 3 names in 1 file.</span></code></pre>
+    <figcaption>The old names keep working until 1.0; the codemod moves an app in one step.</figcaption>
+  </figure>`;
+
 const renderMedia = (media) => {
   if (!media) return "";
   if (media.type === "image") return imageMedia(media);
   if (media.type === "ssr") return ssrMedia();
   if (media.type === "forms") return formsMedia();
+  if (media.type === "migrate") return migrateMedia();
   return "";
 };
 
@@ -201,7 +218,7 @@ const renderGroups = (release) => {
 
 const versionLabel = (release) => (release.version ? `v${release.version}` : "Next");
 
-const renderRelease = (release, index, latest) => {
+const renderRelease = (release, index, latest, latestReleased) => {
   const tag = release.upcoming ? "Upcoming" : index === latest ? "Latest" : "";
   const date = release.upcoming ? "Coming soon" : release.date ?? "";
   const github = release.released ? `${REPO}/releases/tag/v${release.version}` : `${REPO}/blob/main/CHANGELOG.md`;
@@ -225,6 +242,7 @@ const renderRelease = (release, index, latest) => {
           ? `<div class="rn-highlights">${release.highlights.map(renderHighlight).join("")}</div>`
           : ""
       }
+      ${releaseApiChangesHtml(release.version, latestReleased)}
       ${renderGroups(release)}
     </section>`;
 };
@@ -345,7 +363,10 @@ export default class extends AbstractView {
     }
     const releases = mergeReleases(RELEASE_HIGHLIGHTS, changelog);
     const latest = releases.findIndex((release) => release.released);
-    timeline.innerHTML = releases.map((release, index) => renderRelease(release, index, latest)).join("");
+    const latestReleased = releases[latest]?.version ?? "";
+    timeline.innerHTML = releases
+      .map((release, index) => renderRelease(release, index, latest, latestReleased))
+      .join("");
     document.querySelector("#rn-versions").innerHTML = releases
       .map((release, index) => renderVersionLink(release, index, latest, releases[latest]?.date?.split(" ")[2]))
       .join("");

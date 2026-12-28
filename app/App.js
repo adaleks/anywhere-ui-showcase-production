@@ -7,6 +7,9 @@ import { COMPONENTS } from "./data/components-meta.js";
 import Theming from "./views/Theming/Theming.js";
 import PassThrough from "./views/PassThrough/PassThrough.js";
 import MobileMode from "./views/MobileMode/MobileMode.js";
+import Tailwind from "./views/Tailwind/Tailwind.js";
+import CssFrameworks from "./views/CssFrameworks/CssFrameworks.js";
+import Migration from "./views/Migration/Migration.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -25,6 +28,7 @@ import ProgressBar from "./views/ProgressBar/ProgressBar.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";
+import Password from "./views/Password/Password.js";
 import InputSwitch from "./views/InputSwitch/InputSwitch.js";
 import Checkbox from "./views/Checkbox/Checkbox.js";
 import TabView from "./views/TabView/TabView.js";
@@ -46,6 +50,7 @@ import ContextMenu from "./views/ContextMenu/ContextMenu.js";
 import Toast from "./views/Toast/Toast.js";
 import ReleaseNotes from "./views/ReleaseNotes/ReleaseNotes.js";
 import { appUrl, getRoutePath, routeFromPathname } from "./navigation.js";
+import { decorateSidebar, renderPageChanges } from "./page-changes.js";
 
 // A cache to store HTML templates with expiration time
 const templateCache = {};
@@ -204,8 +209,20 @@ const router = async () => {
       view: PassThrough,
     },
     {
+      path: "/tailwind",
+      view: Tailwind,
+    },
+    {
+      path: "/css-frameworks",
+      view: CssFrameworks,
+    },
+    {
       path: "/mobile",
       view: MobileMode,
+    },
+    {
+      path: "/migration",
+      view: Migration,
     },
     {
       path: "/release-notes",
@@ -266,6 +283,10 @@ const router = async () => {
     {
       path: "/autocomplete",
       view: AutoComplete,
+    },
+    {
+      path: "/password",
+      view: Password,
     },
     {
       path: "/select-button",
@@ -404,12 +425,15 @@ const router = async () => {
   }
 
   view.executeScript();
+  // a guide page lists its changes (#407); component pages do it in app-doc
+  renderPageChanges(document.querySelector("#app"), viewPath);
   document.body.classList.toggle("landing-page", viewPath === "/" || viewPath === "/release-notes");
 
   const sectionByPath = {
     "/": "Home",
     "/documentation": "Documentation",
     "/setup": "Documentation",
+    "/migration": "Documentation",
     "/components": "Components",
     "/theming": "Theming",
     "/pass-through": "Pass Through",
@@ -731,9 +755,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Sidebar: per-group counters, collapsible groups and the local filter
+  // Sidebar: change badges (#407), per-group counters, collapsible groups and the local filter
   const sidebar = document.querySelector(".layout-sidebar");
   if (sidebar) {
+    decorateSidebar(sidebar);
     const collapsedGroups = JSON.parse(
       localStorage.getItem("sidebarCollapsedGroups") || "{}"
     );
@@ -775,7 +800,9 @@ document.addEventListener("DOMContentLoaded", () => {
       sidebar.querySelectorAll(".menu-items").forEach((items) => {
         let visible = 0;
         items.querySelectorAll(".nav__link").forEach((link) => {
-          const match = !query || link.textContent.toLowerCase().includes(query);
+          // the name only: not the text of its change badge
+          const label = link.dataset.label ?? link.textContent;
+          const match = !query || label.toLowerCase().includes(query);
           link.hidden = !match;
           if (match) visible++;
         });

@@ -42,6 +42,16 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "iconRight", description: "Right icon wrapper" },
     { name: "helper", description: "Helper or error message" },
   ],
+  "any-password": [
+    { name: "root", description: "Component root" },
+    { name: "input", description: "Native password input" },
+    { name: "toggle", description: "Show/hide button in the field (toggleMask)" },
+    { name: "panel", description: "Strength feedback: a floating panel, inline under the field in mobile mode (feedback)" },
+    { name: "meter", description: "Track of the strength meter" },
+    { name: "meterLabel", description: "Filled part of the meter, sized and colored by the strength" },
+    { name: "info", description: "Strength text (the prompt before anything is typed)" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-input-textarea": [
     { name: "root", description: "Component root" },
     { name: "wrapper", description: "Textarea and label wrapper" },
@@ -71,7 +81,10 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Label element" },
     { name: "helper", description: "Helper or error message" },
   ],
-  "any-radio-group": [{ name: "root", description: "Radio group host" }],
+  "any-radio-group": [
+    { name: "root", description: "Radio group host" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-dropdown": [
     { name: "root", description: "Component root" },
     { name: "label", description: "Selected value label" },
@@ -87,6 +100,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "item", description: "List item" },
     { name: "group", description: "Group heading" },
     { name: "empty", description: "Empty message" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-multiselect": [
     { name: "root", description: "Component root" },
@@ -290,7 +304,10 @@ export const PASS_THROUGH_SECTIONS = {
     // the rows-per-page choices open in the shared bottom sheet in mobile mode
     ...MOBILE_SHEET_SECTIONS,
   ],
-  "any-badge": [{ name: "root", description: "Badge host" }],
+  "any-badge": [
+    { name: "root", description: "Badge host" },
+    { name: "badge", description: "Badge element with the value" },
+  ],
   "any-tag": [
     { name: "root", description: "Tag element" },
     { name: "icon", description: "Icon" },
