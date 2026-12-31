@@ -25,6 +25,11 @@ import Accordion from "./views/Accordion/Accordion.js";
 import ConfirmDialog from "./views/ConfirmDialog/ConfirmDialog.js";
 import Skeleton from "./views/Skeleton/Skeleton.js";
 import ProgressBar from "./views/ProgressBar/ProgressBar.js";
+import ProgressSpinner from "./views/ProgressSpinner/ProgressSpinner.js";
+import Avatar from "./views/Avatar/Avatar.js";
+import Divider from "./views/Divider/Divider.js";
+import InputMask from "./views/InputMask/InputMask.js";
+import InputOtp from "./views/InputOtp/InputOtp.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";
@@ -35,9 +40,12 @@ import TabView from "./views/TabView/TabView.js";
 import Button from "./views/Button/Button.js";
 import Badge from "./views/Badge/Badge.js";
 import Tag from "./views/Tag/Tag.js";
+import Message from "./views/Message/Message.js";
 import Chip from "./views/Chip/Chip.js";
 import RippleEffect from "./views/RippleEffect/RippleEffect.js";
 import RadioButton from "./views/RadioButton/RadioButton.js";
+import Rating from "./views/Rating/Rating.js";
+import TreeTable from "./views/TreeTable/TreeTable.js";
 import Multiselect from "./views/Multiselect/Multiselect.js";
 import Dialog from "./views/Dialog/Dialog.js";
 import Drawer from "./views/Drawer/Drawer.js";
@@ -253,6 +261,10 @@ const router = async () => {
       view: Tree,
     },
     {
+      path: "/tree-table",
+      view: TreeTable,
+    },
+    {
       path: "/accordion",
       view: Accordion,
     },
@@ -267,6 +279,26 @@ const router = async () => {
     {
       path: "/progress-bar",
       view: ProgressBar,
+    },
+    {
+      path: "/progress-spinner",
+      view: ProgressSpinner,
+    },
+    {
+      path: "/avatar",
+      view: Avatar,
+    },
+    {
+      path: "/divider",
+      view: Divider,
+    },
+    {
+      path: "/input-mask",
+      view: InputMask,
+    },
+    {
+      path: "/input-otp",
+      view: InputOtp,
     },
     {
       path: "/input-text",
@@ -329,6 +361,10 @@ const router = async () => {
       view: Tag,
     },
     {
+      path: "/message",
+      view: Message,
+    },
+    {
       path: "/chip",
       view: Chip,
     },
@@ -339,6 +375,10 @@ const router = async () => {
     {
       path: "/radio-button",
       view: RadioButton,
+    },
+    {
+      path: "/rating",
+      view: Rating,
     },
     {
       path: "/multiselect",

@@ -146,4 +146,14 @@ export const MOBILE_SUPPORT = [
 
   // 0.13.0: new components
   { tag: "any-password", status: "supported", milestone: "0.13.0", issue: 391, sections: [] },
+  // 1.1.0: new components
+  { tag: "any-message", status: "supported", milestone: "1.1.0", issue: 420, sections: [] },
+  { tag: "any-progress-spinner", status: "supported", milestone: "1.1.0", issue: 421, sections: [] },
+  { tag: "any-avatar", status: "supported", milestone: "1.1.0", issue: 422, sections: [] },
+  { tag: "any-avatar-group", status: "supported", milestone: "1.1.0", issue: 422, sections: [] },
+  { tag: "any-divider", status: "supported", milestone: "1.1.0", issue: 423, sections: [] },
+  { tag: "any-input-mask", status: "supported", milestone: "1.1.0", issue: 424, sections: [] },
+  { tag: "any-input-otp", status: "supported", milestone: "1.1.0", issue: 425, sections: [] },
+  { tag: "any-rating", status: "supported", milestone: "1.1.0", issue: 426, sections: [] },
+  { tag: "any-tree-table", status: "supported", milestone: "1.1.0", issue: 277, sections: [] },
 ];

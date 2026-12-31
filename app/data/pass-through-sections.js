@@ -52,6 +52,39 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "info", description: "Strength text (the prompt before anything is typed)" },
     { name: "helper", description: "Helper or error message" },
   ],
+  "any-tree-table": [
+    { name: "root", description: "Component host" },
+    { name: "container", description: "Scroll container around the table" },
+    { name: "table", description: "The treegrid table" },
+    { name: "header", description: "Table head with the column headers and the filter row" },
+    { name: "headerCell", description: "Column header cell" },
+    { name: "sortButton", description: "Button of a sortable column header" },
+    { name: "sortIcon", description: "Sort arrows of a sortable column" },
+    { name: "filter", description: "Filter input of the filter row" },
+    { name: "body", description: "Table body" },
+    { name: "row", description: "Row of a node" },
+    { name: "cell", description: "Body cell" },
+    { name: "rowToggler", description: "Expand/collapse button of a parent row" },
+    { name: "rowCheckbox", description: "Row checkbox (checkbox selection)" },
+    { name: "empty", description: "Row shown without rows" },
+    { name: "loading", description: "Loading mask over the table" },
+  ],
+  "any-rating": [
+    { name: "root", description: "Group of stars" },
+    { name: "star", description: "Every star, a radio of the group" },
+    { name: "icon", description: "The icon inside every star" },
+    { name: "helper", description: "Helper or error message" },
+  ],
+  "any-input-otp": [
+    { name: "root", description: "Group of cells" },
+    { name: "cell", description: "Every cell, a native input for one character" },
+    { name: "helper", description: "Helper or error message" },
+  ],
+  "any-input-mask": [
+    { name: "root", description: "Component root" },
+    { name: "input", description: "Native masked input" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-input-textarea": [
     { name: "root", description: "Component root" },
     { name: "wrapper", description: "Textarea and label wrapper" },
@@ -143,6 +176,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "value", description: "Progress fill" },
     { name: "label", description: "Progress label" },
   ],
+  "any-progress-spinner": [
+    { name: "root", description: "Spinner (progressbar)" },
+    { name: "svg", description: "Rotating SVG" },
+    { name: "track", description: "Faint full ring" },
+    { name: "circle", description: "Moving arc" },
+  ],
   "any-confirm-dialog": [
     { name: "root", description: "Confirm dialog host" },
     { name: "dialog", description: "Underlying dialog" },
@@ -151,6 +190,11 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "reject", description: "Reject button" },
     ...MOBILE_SHEET_SECTIONS,
     MOBILE_SHEET_FOOTER_SECTION,
+  ],
+  "any-divider": [
+    { name: "root", description: "Separator element" },
+    { name: "line", description: "Lines before and after the content" },
+    { name: "content", description: "Content on the line" },
   ],
   "any-accordion": [
     { name: "root", description: "Accordion host" },
@@ -304,6 +348,17 @@ export const PASS_THROUGH_SECTIONS = {
     // the rows-per-page choices open in the shared bottom sheet in mobile mode
     ...MOBILE_SHEET_SECTIONS,
   ],
+  "any-avatar": [
+    { name: "root", description: "Avatar element" },
+    { name: "image", description: "Image" },
+    { name: "label", description: "Label (initials)" },
+    { name: "icon", description: "Icon" },
+    { name: "badge", description: "Corner with the slotted badge" },
+  ],
+  "any-avatar-group": [
+    { name: "root", description: "Group element" },
+    { name: "overflow", description: "\"+N\" avatar for the hidden ones" },
+  ],
   "any-badge": [
     { name: "root", description: "Badge host" },
     { name: "badge", description: "Badge element with the value" },
@@ -405,6 +460,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "root", description: "Component root" },
     { name: "panel", description: "Overlay panel" },
     ...MOBILE_SHEET_SECTIONS,
+  ],
+  "any-message": [
+    { name: "root", description: "Message box" },
+    { name: "icon", description: "Severity icon" },
+    { name: "content", description: "Text or slotted content" },
+    { name: "closeButton", description: "Close button" },
   ],
   "any-toast": [
     { name: "root", description: "Component root" },

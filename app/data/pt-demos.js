@@ -28,6 +28,15 @@ export const PT_DEMOS = {
   "any-password": {
     props: { value: "Abc123", toggleMask: true, feedback: true },
   },
+  "any-rating": {
+    props: { value: 3, helperText: "Helper or error message" },
+  },
+  "any-input-otp": {
+    props: { length: 6, integerOnly: true, value: "2468", helperText: "Helper or error message" },
+  },
+  "any-input-mask": {
+    props: { mask: "(999) 999-9999", value: "5551234567", helperText: "Helper or error message" },
+  },
   "any-input-textarea": {
     props: { label: "Description", value: "A short project description." },
   },
@@ -103,6 +112,10 @@ export const PT_DEMOS = {
         value: index + 1,
       })),
     },
+  },
+  "any-message": {
+    html: `<any-message severity="warning" text="Your trial ends in 3 days." closable></any-message>`,
+    props: {},
   },
   "any-tag": {
     html: `<any-tag value="Paid" severity="success" icon="fa-solid:check" rounded></any-tag>`,
@@ -191,9 +204,27 @@ export const PT_DEMOS = {
   "any-progress-bar": {
     html: `<any-progress-bar value="65" label="Uploading"></any-progress-bar>`,
   },
+  "any-progress-spinner": {
+    html: `<any-progress-spinner aria-label="Loading the orders" stroke-width="5" style="--progressSpinnerSize: 3rem"></any-progress-spinner>`,
+  },
+  "any-avatar": {
+    html: `<any-avatar image="assets/images/avatar/person-1.svg" image-alt="Mila Novak" size="xlarge" shape="circle"><any-badge slot="badge" value="4" severity="danger"></any-badge></any-avatar>`,
+  },
+  "any-avatar-group": {
+    html: `<any-avatar-group max="3" aria-label="Project members">
+  <any-avatar image="assets/images/avatar/person-1.svg" image-alt="Mila Novak" size="large" shape="circle"></any-avatar>
+  <any-avatar image="assets/images/avatar/person-2.svg" image-alt="Jonas Berg" size="large" shape="circle"></any-avatar>
+  <any-avatar label="SI" aria-label="Sara Ilić" size="large" shape="circle"></any-avatar>
+  <any-avatar image="assets/images/avatar/person-4.svg" image-alt="Theo Lang" size="large" shape="circle"></any-avatar>
+  <any-avatar image="assets/images/avatar/person-5.svg" image-alt="Nina Park" size="large" shape="circle"></any-avatar>
+</any-avatar-group>`,
+  },
   "any-confirm-dialog": {
     html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
     props: { visible: true },
+  },
+  "any-divider": {
+    html: `<any-divider align="center" type="dashed"><span>Or continue with</span></any-divider>`,
   },
   "any-accordion": {
     html: `<any-accordion><any-accordion-panel header="One">First panel</any-accordion-panel><any-accordion-panel header="Two">Second panel</any-accordion-panel></any-accordion>`,
@@ -206,6 +237,29 @@ export const PT_DEMOS = {
         { key: "readme", label: "README.md" },
       ],
       selectionMode: "single",
+    },
+  },
+  "any-tree-table": {
+    html: `<any-tree-table></any-tree-table>`,
+    props: {
+      columns: [
+        { field: "name", header: "Name", sortable: true, filter: true },
+        { field: "size", header: "Size (KB)", align: "right" },
+      ],
+      value: [
+        {
+          key: "src",
+          data: { name: "src", size: 16 },
+          children: [
+            { key: "main", data: { name: "main.ts", size: 2 } },
+            { key: "router", data: { name: "router.ts", size: 5 } },
+          ],
+        },
+        { key: "readme", data: { name: "README.md", size: 4 } },
+      ],
+      expandedKeys: ["src"],
+      selectionMode: "checkbox",
+      selectedKeys: ["main"],
     },
   },
   "any-autocomplete": {

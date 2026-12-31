@@ -42,6 +42,20 @@ export const COMPONENTS = [
     description: "Masked field with a show/hide button and a password strength meter.",
   },
   {
+    name: "InputMask",
+    path: "/input-mask",
+    category: "Form",
+    icon: "fa-solid:keyboard",
+    description: "Text field in a fixed format, such as a phone number, a date or an ID, with raw or formatted values.",
+  },
+  {
+    name: "InputOtp",
+    path: "/input-otp",
+    category: "Form",
+    icon: "fa-solid:th-large",
+    description: "One-time code in cells of one character, with paste, the number pad and dots for a PIN.",
+  },
+  {
     name: "AutoComplete",
     path: "/autocomplete",
     category: "Form",
@@ -105,6 +119,13 @@ export const COMPONENTS = [
     description: "Single choice inside a radio group, with disabled options.",
   },
   {
+    name: "Rating",
+    path: "/rating",
+    category: "Form",
+    icon: "fa-solid:star",
+    description: "Score picked from a row of stars or custom icons, with the keyboard of a radio group.",
+  },
+  {
     name: "Button",
     path: "/button",
     category: "Button",
@@ -147,6 +168,20 @@ export const COMPONENTS = [
     description: "Determinate and indeterminate progress feedback.",
   },
   {
+    name: "ProgressSpinner",
+    path: "/progress-spinner",
+    category: "Misc",
+    icon: "fa-solid:spinner",
+    description: "An indeterminate loading indicator with a size, stroke and speed of your choice.",
+  },
+  {
+    name: "Avatar",
+    path: "/avatar",
+    category: "Misc",
+    icon: "fa-solid:user-circle",
+    description: "A person or an entity as an image, initials or an icon, alone or overlapping in a group.",
+  },
+  {
     name: "Accordion",
     path: "/accordion",
     category: "Panel",
@@ -154,11 +189,25 @@ export const COMPONENTS = [
     description: "Collapsible panels with single or multiple open sections.",
   },
   {
+    name: "Divider",
+    path: "/divider",
+    category: "Panel",
+    icon: "fa-solid:grip-lines",
+    description: "A horizontal or vertical separator, solid, dashed or dotted, with optional content on the line.",
+  },
+  {
     name: "Tree",
     path: "/tree",
     category: "Data",
     icon: "fa-solid:grip-lines",
     description: "Hierarchical nodes with expand, collapse and selection.",
+  },
+  {
+    name: "TreeTable",
+    path: "/tree-table",
+    category: "Data",
+    icon: "fa-solid:sitemap",
+    description: "Hierarchical rows in columns with lazy children, checkbox selection, sorting and filtering.",
   },
   {
     name: "DataTable",
@@ -257,6 +306,13 @@ export const COMPONENTS = [
     category: "Navigation",
     icon: "fa-solid:mouse",
     description: "Pointer or keyboard opened menu at viewport coordinates.",
+  },
+  {
+    name: "Message",
+    path: "/message",
+    category: "Messages",
+    icon: "fa-solid:comment-alt",
+    description: "Inline notes in every severity, closable or timed, for forms and pages.",
   },
   {
     name: "Toast",
